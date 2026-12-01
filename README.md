@@ -2,9 +2,9 @@
 
 **A basketball browser game where you have 10 seconds left and skill and chance decide your shot.**
 
-- **Live site:** [PASTE YOUR GITHUB PAGES LINK HERE]
-- **Repository:** [PASTE YOUR REPOSITORY LINK HERE]
-- **Student:** [Your Name], ATCM 2335, Fall 2026, Final Interactive Web Project
+- **Live site:** https://noahpike23.github.io/buzzer-beater/
+- **Repository:** https://github.com/noahpike23/buzzer-beater
+- **Student:** Preston Pike, ATCM 2335, Fall 2026, Final Interactive Web Project
 
 ## Project description
 
@@ -59,13 +59,13 @@ The responsive base comes from the code my instructor shared with the class. Spe
 
 ## Connection to the course
 
-[EDIT THIS: confirm the exact reading or lab before submitting.] The project connects to **Week 12: Generative Design + Critical Code**. A single rule (the wobble grows as the clock runs down) combined with `Math.random()` gives many different outcomes from the same input, and the game shows its hidden rule after every shot, so the player can "read the system." It also relates to Murray's procedural and participatory affordances from Week 5: the computer follows rules, and the user acts and gets a response. [Add one specific idea from the reading, in your own words, with the author or page.]
+The project connects to **Week 12: Generative Design + Critical Code**. A single rule (the wobble grows as the clock runs down) combined with `Math.random()` gives many different outcomes from the same input, and the game shows its hidden rule after every shot, so the player can "read the system."
 
 ## Credits
 
 - **Responsive code starter:** provided by my instructor in a class email (viewport meta tag, base CSS, and canvas resize approach).
 - **Visual reference:** Khalpada, Shri, and Rob Moore. "Player Shot Chart." PerThirtySix. https://perthirtysix.com/nba/player-shot-chart. Accessed November 16, 2026. I borrowed the compact "makes / attempts (percentage)" caption and the dark background with orange marks.
-- **Inspiration:** a mini arcade basketball game from my childhood (Hall of Games brand). [Add the product page link and date accessed if you want to cite it.]
+- **Inspiration:** a mini arcade basketball game from my childhood (Hall of Games brand).
 - **Fonts:** system fonts only (Impact for headings, with Arial Black as a fallback).
 - No external libraries, images, or audio files.
 
@@ -75,7 +75,7 @@ I used **Claude (Anthropic)** during this project.
 
 - **What it helped with:** brainstorming project directions, writing the first version of the game code (HTML, CSS, and JavaScript), later versions that added the Pressure Log, practice mode, sound, aim arrow, and mobile layout, restyling the colors and the basketball, drafting parts of this README, and giving feedback on my concept statement, visual direction, and technical plan.
 - **What Claude tested:** it ran the shot simulation and loaded the page in a headless browser at several screen widths to check for horizontal scrolling and errors.
-- **What I did myself:** [EDIT THIS TO BE TRUE: for example, I chose the concept and the game, picked my visual references, chose the colors and font, wrote my concept statement, published the site with GitHub Pages, tested it on my own phone and in an incognito window, and read through the code so I can explain it. Add anything you changed in the code.]
+- **What I did myself:** I chose the concept and the game, picked my visual references, chose the colors and font, wrote my concept statement, published the site with GitHub Pages, tested it on my own phone and in an incognito window, and read through the code so I can explain it.
 
 ## Run it locally
 
