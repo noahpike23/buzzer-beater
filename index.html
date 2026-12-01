@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#07080d">
+<meta name="description" content="Buzzer Beater: a basketball game for the browser. You have 10 seconds left, and skill and chance decide your shot.">
+<title>Buzzer Beater</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+  <header>
+    <h1>Buzzer Beater</h1>
+    <p class="lede">10 seconds left. Set your angle and power, press Start, then shoot before the buzzer. The closer the clock gets to zero, the more your shot wobbles.</p>
+  </header>
+
+  <noscript><p class="status">This game needs JavaScript turned on to run.</p></noscript>
+
+  <div class="layout">
+
+    <!-- THE GAME -->
+    <section class="game" aria-labelledby="gameHeading">
+      <h2 class="sr-only" id="gameHeading">The game</h2>
+
+      <div class="clock-row">
+        <div class="clock" id="clock" role="timer" aria-label="Time left">10.0</div>
+        <div class="score">
+          <span class="score-label">Makes / attempts</span>
+          <span class="score-value" id="score">0 / 0 (&ndash;)</span>
+        </div>
+      </div>
+
+      <div class="court-wrap">
+        <canvas id="court" width="600" height="360" role="img"
+                aria-label="Basketball court, side view. The ball starts at the lower left and the hoop is at the upper right. The result of every shot is announced in the status message below the buttons."></canvas>
+      </div>
+
+      <div class="controls">
+        <div>
+          <label for="angle">Angle: <output id="angleOut" for="angle">55</output>&deg;</label>
+          <input type="range" id="angle" min="20" max="80" value="55">
+        </div>
+        <div>
+          <label for="power">Power: <output id="powerOut" for="power">70</output></label>
+          <input type="range" id="power" min="30" max="100" value="70">
+        </div>
+      </div>
+
+      <div class="buttons">
+        <button id="startBtn" type="button">Start the clock</button>
+        <button id="shootBtn" type="button" disabled>Shoot</button>
+        <button id="resetBtn" type="button" class="secondary">Reset</button>
+      </div>
+
+      <div class="options">
+        <label class="check"><input type="checkbox" id="practice"> Practice mode (no clock, shots not logged)</label>
+        <button id="soundBtn" type="button" class="secondary small" aria-pressed="true">Sound: on</button>
+      </div>
+
+      <p class="hint">Not sure where to start? Try an angle of 55&deg; and power of 76 in practice mode. Tip: press the Space bar to start the clock and to shoot, and use the arrow keys to fine-tune a focused slider.</p>
+      <p class="status" id="status" role="status" aria-live="polite">Press Start when you&rsquo;re ready.</p>
+    </section>
+
+    <!-- THE PRESSURE LOG -->
+    <section class="panel" aria-labelledby="logHeading">
+      <h2 id="logHeading">Pressure Log</h2>
+      <p class="small">Every timed shot you take is plotted by how much time was left and how far it missed the rim. Watch the dots spread out as the clock runs down.</p>
+
+      <ul class="splits">
+        <li>More than 5s left: <strong id="earlySplit">0 / 0 (&ndash;)</strong></li>
+        <li>5s or less: <strong id="lateSplit">0 / 0 (&ndash;)</strong></li>
+      </ul>
+
+      <svg id="chart" viewBox="0 0 320 210" role="img" aria-labelledby="chartTitle chartDesc">
+        <title id="chartTitle">Pressure chart</title>
+        <desc id="chartDesc">No shots logged yet.</desc>
+        <g id="chartBody"></g>
+      </svg>
+      <p class="small legend"><span aria-hidden="true">&#9679;</span> Make &nbsp; <span aria-hidden="true">&#10005;</span> Miss &nbsp; Shaded band = through the rim. Shots that fall short sit at the bottom.</p>
+
+      <details>
+        <summary>View your shots as a table</summary>
+        <div class="table-wrap">
+          <table>
+            <caption class="sr-only">Every logged shot</caption>
+            <thead>
+              <tr><th scope="col">#</th><th scope="col">Time left</th><th scope="col">Result</th><th scope="col">Rim</th></tr>
+            </thead>
+            <tbody id="logRows"></tbody>
+          </table>
+        </div>
+      </details>
+
+      <button id="clearBtn" type="button" class="secondary small">Clear log</button>
+    </section>
+
+  </div>
+
+  <p class="foot">ATCM 2335 Final Interactive Web Project. Built with HTML, CSS, and JavaScript. No data leaves your device.</p>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
